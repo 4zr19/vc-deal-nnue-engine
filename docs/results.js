@@ -1,5 +1,7 @@
 // The saved test results, as sentences and tables.
 
+import { shareInWords } from "./deals.js";
+
 const RANDOM = "Random deals";
 const TYPICAL = "Typical deals, counting repeats";
 const TYPICAL_ONCE = "Typical deals, each different deal once";
@@ -18,6 +20,11 @@ export function facts(data) {
     foundersError: dollars(random.models.nnue_run1.average_error[1]),
     right: percent(random.models.nnue_run1.right),
     ruleRight: percent(random.models.one_line_rule.right),
+    wrongPicks: data.misses.wrong_picks.toLocaleString("en-US"),
+    typicalMiss: dollars(data.misses.typical_dollars),
+    typicalMissPercent: shareInWords(data.misses.typical_percent),
+    averageMiss: dollars(data.misses.average_dollars),
+    averageMissPercent: shareInWords(data.misses.average_percent),
     typicalRight: percent(typical.models.nnue_run1.right),
     typicalRuleRight: percent(typical.models.one_line_rule.right),
     timesFaster: (speed["Network, fast updates"] / speed["Simulator, optimized"]).toFixed(1),
@@ -32,36 +39,47 @@ const MODELS = {
   nnue_run1: "NNUE-style network",
 };
 
+/**
+ * On small screens the CSS turns each row into a block, using data-head as labels.
+ * The roles keep it a table for screen readers there.
+ */
 function table(caption, heads, rows) {
   const element = document.createElement("table");
+  element.role = "table";
+  element.ariaLabel = caption;
   const top = element.createTHead().insertRow();
+  top.role = "row";
   for (const head of heads) {
     const cell = document.createElement("th");
     cell.scope = "col";
+    cell.role = "columnheader";
     cell.textContent = head;
     top.append(cell);
   }
   const body = element.createTBody();
   for (const { cells: [name, ...values], strong } of rows) {
     const row = body.insertRow();
+    row.role = "row";
     row.classList.toggle("strong", Boolean(strong));
     const cell = document.createElement("th");
     cell.scope = "row";
+    cell.role = "rowheader";
     cell.textContent = name;
     row.append(cell);
-    for (const value of values) row.insertCell().textContent = value;
+    values.forEach((value, i) => {
+      const box = row.insertCell();
+      box.role = "cell";
+      box.dataset.head = heads[i + 1];
+      box.textContent = value;
+    });
   }
-  // Wide tables scroll sideways on small screens, also with the keyboard.
-  const scroller = document.createElement("div");
-  scroller.className = "scroller";
-  scroller.tabIndex = 0;
-  scroller.role = "region";
-  scroller.ariaLabel = caption;
-  scroller.append(element);
+  const sheet = document.createElement("div");
+  sheet.className = "sheet";
+  sheet.append(element);
   const block = document.createElement("div");
   const title = document.createElement("h3");
   title.textContent = caption;
-  block.append(title, scroller);
+  block.append(title, sheet);
   return block;
 }
 

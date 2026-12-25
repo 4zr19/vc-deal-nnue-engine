@@ -1,6 +1,6 @@
 // The page: the punch card, the answers and the running total.
 
-import { BASE_DEAL, compareChanges, loadModels } from "./deals.js";
+import { BASE_DEAL, compareChanges, loadModels, shareInWords } from "./deals.js";
 import { WIDTH } from "./network.js";
 import { showResults } from "./results.js";
 
@@ -106,14 +106,14 @@ function showPayouts() {
 }
 
 function showChanges() {
-  const { changes, pick, best, givenUp, right } = compareChanges(positions, models.network, models.exact);
+  const { changes, pick, best, givenUp, missPercent, right } = compareChanges(positions, models.network, models.exact);
   const words = ({ term, setting }) => `${nameOf(term).toLowerCase()} to ${settingOf(term, setting)}`;
   if (pick === null) {
     $("verdict").textContent = "None of these terms can move further in the investor's favor.";
   } else if (right) {
     $("verdict").textContent = `The network gets it right: ${words(pick)}.`;
   } else {
-    $("verdict").textContent = `The network gets it wrong. It picks ${words(pick)}, but ${words(best)} is worth ${money(givenUp)} more.`;
+    $("verdict").textContent = `The network gets it wrong. It picks ${words(pick)}, but ${words(best)} is worth ${money(givenUp)} more. That miss is ${shareInWords(missPercent)} of the investor's payout.`;
   }
   $("verdict").classList.toggle("wrong", pick !== null && !right);
 

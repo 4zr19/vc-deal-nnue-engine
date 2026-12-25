@@ -282,3 +282,14 @@ compare the network with the exact answer.
 - Checks: within $10 of the Python network and within one cent of the Python
   simulator on 1,000 random deals, plus the hand-worked examples.
 - Build it on this laptop only. Putting it online is a separate decision.
+
+### Site changes (approved 2026-12-25)
+
+- The user's own sentence goes first under the title.
+- A wrong pick shows the miss in dollars and as a percent of the investor's exact
+  average payout before any change. The typical miss is the median of the wrong
+  picks only, from the 50,000 random test deals, and has its own results file.
+- Link to VC Deal Engine. Add this project's GitHub link only once the repository
+  is public.
+- On phones, setting buttons go in two rows of five and each model's results become
+  a block, so nothing runs past the edge.

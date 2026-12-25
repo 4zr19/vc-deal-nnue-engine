@@ -192,6 +192,19 @@ The one-line rule lowers pre-money, or if that is not possible, raises the
 preference, then the cap, then the dividend. "Hard deals" are the 7,949 deals
 where that rule is wrong. Six deals had no possible change and were left out.
 
+**When the NNUE-style network is wrong, how big is the miss?** It picked the wrong
+change for 1,541 of the 49,994 deals with a possible change:
+
+| Wrong picks only | Dollars | Percent of the investor's payout |
+|---|---|---|
+| Typical (median) | $6,614 | 0.3% |
+| Average | $9,586 | 0.6% |
+| Largest | $91,257 | 16.2% |
+
+The percent compares the miss with the investor's exact average payout before any
+change. This differs from "Given up" above, where every right pick counts as $0.
+`misses.py` measured it after Phase 5, on the same test deals and the same network.
+
 ### Typical 2024-25 seed deals (2,000, counting repeats)
 
 | Model | Average error | Worst 1% of errors | Best change | Given up |
@@ -340,6 +353,7 @@ python -m venv .venv
 | `fast_simulator.py` | The well-optimized exact simulator |
 | `evaluate.py` | Measures the models on validation or test deals |
 | `speed.py` | Compares speeds on one CPU core |
+| `misses.py` | Measures how big the wrong picks are |
 | `build_site.py` | Saves the data the website needs |
 | `docs/` | The website |
 | `site_test_runner.mjs` | Runs the website's calculations for the tests |

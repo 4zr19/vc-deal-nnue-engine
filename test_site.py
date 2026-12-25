@@ -15,6 +15,7 @@ from deal import MILLION, Deal
 from evaluate import CHANGES, investor_after_changes, judge_picks
 from fast_network import FastNetwork
 from fast_simulator import FastSimulator
+from misses import MISSES, measure_misses, miss_sizes
 from test_payout import HAND_WORKED
 
 FOLDER = Path(__file__).parent
@@ -99,8 +100,42 @@ def test_best_changes_match_python(site):
     np.testing.assert_allclose(column(site, "givenUp")[can_move], given_up, rtol=0, atol=0.01)
 
     now = SIMULATOR.score_many(DEALS)[:, :1]
+    percent = 100 * given_up / now[can_move, 0]
+    assert (percent > 0).any()  # some picks really are wrong
+    np.testing.assert_allclose(column(site, "missPercent")[can_move], percent, rtol=0, atol=1e-6)
+
     gains = np.where(np.isfinite(truth), truth - now, np.nan)
     np.testing.assert_allclose(column(site, "gains"), gains, rtol=0, atol=0.01)
+
+
+def test_a_miss_worked_out_by_hand(site):
+    # $1,065,000 - $1,040,000 = $25,000, which is 2.5% of $1,000,000.
+    assert site["miss"] == {"right": False, "dollars": 25_000, "percent": 2.5}
+    assert site["words"] == ["less than 0.1%", "less than 0.1%", "0.1%", "0.3%", "2.5%"]
+    # In Python too. The second deal's pick is right, so it isn't a miss.
+    truth = np.array([[1_040_000, 1_065_000], [500, 400]])
+    dollars, percents = miss_sizes(np.array([0, 0]), truth, np.array([1_000_000, 300]))
+    assert (dollars.tolist(), percents.tolist()) == ([25_000], [2.5])
+
+
+def test_typical_miss_matches_a_fresh_calculation_from_the_test_deals():
+    saved, fresh = json.loads(MISSES.read_text()), measure_misses()
+    assert saved.keys() == fresh.keys()
+    for key, value in saved.items():
+        assert fresh[key] == pytest.approx(value, abs=1 if "dollars" in key else 0.001), key
+    # It must agree with the Phase 5 results, which count right picks as $0.
+    results = json.loads((FOLDER / "models" / "test_results.json").read_text())
+    phase_5 = results["Random deals"]["models"]["nnue_run1"]
+    wrong_rate = saved["wrong_picks"] / saved["deals"]
+    assert 100 * (1 - wrong_rate) == pytest.approx(phase_5["right"])
+    assert wrong_rate * saved["average_dollars"] == pytest.approx(phase_5["given_up"])
+
+
+def test_links():
+    """Remove the last check, and add the link, once this project's repository is public."""
+    text = "".join(file.read_text(encoding="utf-8") for file in DOCS.iterdir())
+    assert 'href="https://4zr19.github.io/vc-deal-engine/"' in text
+    assert "vc-deal-nnue-engine" not in text
 
 
 def test_page_numbers_come_from_the_saved_results():

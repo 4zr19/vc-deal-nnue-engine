@@ -12,7 +12,9 @@
 <body>
   <header>
     <h1>VC Deal NNUE</h1>
+    <p class="finding">I tested whether a chess-style neural network could learn VC deal math. It could, but an exact simulator is still faster.</p>
     <p>A small neural network, built like the one in the Stockfish chess engine, estimates how a startup deal pays out. Change a term and see how close it gets.</p>
+    <p>Related project: <a href="https://4zr19.github.io/vc-deal-engine/">VC Deal Engine</a></p>
   </header>
 
   <main>
@@ -67,13 +69,14 @@
       <ul>
         <li><strong>It's accurate.</strong> On <span data-fact="randomDeals">…</span> random deals it had never seen, the network was off by <span data-fact="investorError">…</span> on average for the investor and <span data-fact="foundersError">…</span> for the founders.</li>
         <li><strong>It usually finds the best change.</strong> It was right for <span data-fact="right">…</span> of those deals. A one-line rule, "lower the price if you can", was right for <span data-fact="ruleRight">…</span>.</li>
+        <li><strong>When it's wrong, it usually isn't far off.</strong> It picked the wrong change for <span data-fact="wrongPicks">…</span> of those deals. The typical miss was <span data-fact="typicalMiss">…</span>, or <span data-fact="typicalMissPercent">…</span> of the investor's payout. The average was higher, at <span data-fact="averageMiss">…</span> or <span data-fact="averageMissPercent">…</span>, because a few misses are much larger.</li>
         <li><strong>On typical deals, the simple rule is just as good.</strong> The rule was right for <span data-fact="typicalRuleRight">…</span> of typical 2024-25 seed deals, and the network for <span data-fact="typicalRight">…</span>. The rule was wrong on only <span data-fact="typicalHard">…</span> of them, so this score can't separate the two.</li>
         <li><strong>It isn't the best tool for this job.</strong> A well-optimized exact simulator is about <span data-fact="timesFaster">…</span> times faster, and it makes no errors. The network would make more sense for a problem with no exact shortcut.</li>
       </ul>
       <details>
         <summary>See the full results</summary>
         <div id="accuracy"></div>
-        <p class="note">These deals were kept aside until the end. "Best change picked" is how often a model finds the single change that raises the investor's average payout most. The worst 1% of typical deals is only 20 deals, or 5 when each counts once, so those numbers are shaky.</p>
+        <p class="note">These deals were kept aside until the end. "Best change picked" is how often a model finds the single change that raises the investor's average payout most. "Lost to wrong picks" is the average over all deals, so every right pick counts as $0. The typical miss above is the middle one when only wrong picks are counted. The worst 1% of typical deals is only 20 deals, or 5 when each counts once, so those numbers are shaky.</p>
         <div id="speed"></div>
       </details>
     </section>

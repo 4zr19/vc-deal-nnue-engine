@@ -30,9 +30,13 @@ export function loadModels(data) {
   };
 }
 
+/** A share of the payout in words, so a tiny miss never reads as 0.0%. */
+export const shareInWords = (percent) => (percent < 0.05 ? "less than 0.1%" : `${percent.toFixed(1)}%`);
+
 /**
  * Compare the possible changes. The network must already hold this deal.
  * Each gain is how much the investor's average payout rises, in dollars.
+ * missPercent compares a miss with the investor's exact payout before any change.
  */
 export function compareChanges(positions, network, exact) {
   const networkNow = network.estimate().investor;
@@ -49,9 +53,9 @@ export function compareChanges(positions, network, exact) {
     };
   });
   const possible = changes.filter((change) => change.setting !== null);
-  if (possible.length === 0) return { changes, pick: null, best: null, givenUp: null, right: null };
+  if (possible.length === 0) return { changes, pick: null, best: null, givenUp: null, missPercent: null, right: null };
   const top = (key) => possible.reduce((a, b) => (b[key] > a[key] ? b : a));
   const pick = top("networkGain"), best = top("exactGain");
   const givenUp = best.exactGain - pick.exactGain;
-  return { changes, pick, best, givenUp, right: givenUp <= ONE_CENT };
+  return { changes, pick, best, givenUp, missPercent: (100 * givenUp) / exactNow, right: givenUp <= ONE_CENT };
 }

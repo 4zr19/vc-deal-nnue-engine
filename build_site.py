@@ -40,6 +40,7 @@ def site_data():
         "exits": pack(np.sort(fixed_exits()), "<f8"),
         "weights": {name: pack(value.numpy(), "<f4") for name, value in weights.items()},
         "results": results,
+        "misses": json.loads((FOLDER / "models" / "miss_results.json").read_text()),
         "speed": json.loads((FOLDER / "models" / "speed_results.json").read_text()),
     }
 

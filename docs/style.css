@@ -30,6 +30,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 header { padding-top: 28px; padding-bottom: 24px; }
 header p { max-width: 66ch; margin-top: 8px; }
+header .finding { font-size: 1.25rem; line-height: 1.4; font-weight: 700; }
+a { color: inherit; text-underline-offset: 3px; }
 .note { color: var(--soft); font-size: var(--small); margin-top: 8px; max-width: 62ch; }
 .problem { padding: 16px 0; font-weight: 700; }
 
@@ -100,14 +102,22 @@ canvas { display: block; width: 100%; height: 56px; color: var(--ink); }
 .reading li + li, .reading > p { margin-top: 8px; }
 details { margin-top: 16px; }
 summary { cursor: pointer; font-weight: 700; min-height: 40px; display: list-item; align-content: center; }
-.scroller { overflow-x: auto; background: var(--card); padding: 10px 20px; margin-top: 8px; }
-.scroller table { min-width: 860px; }
-#speed .scroller { max-width: 640px; }
-#speed table { min-width: 0; }
+.sheet { background: var(--card); padding: 10px 20px; margin-top: 8px; }
+#speed .sheet { max-width: 640px; }
 details h3 { font-size: 1.0625rem; margin-top: 24px; }
-.scroller .strong { font-weight: 700; }
-.scroller .strong th { font-weight: 700; }
+.sheet .strong { font-weight: 700; }
+.sheet .strong th { font-weight: 700; }
 
+/* Below this width the results tables don't fit, so each model becomes a block. */
+@media (max-width: 960px) {
+  #accuracy table, #accuracy tbody, #accuracy tbody tr, #accuracy tbody th { display: block; }
+  #accuracy thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #accuracy tbody tr { padding: 10px 0; }
+  #accuracy tbody tr:first-child { border-top: 0; }
+  #accuracy tbody th { padding: 0 0 2px; font-weight: 700; }
+  #accuracy td { display: flex; justify-content: space-between; gap: 16px; padding: 2px 0; }
+  #accuracy td::before { content: attr(data-head); color: var(--soft); font-weight: 400; }
+}
 @media (max-width: 900px) {
   .play { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
@@ -116,7 +126,11 @@ details h3 { font-size: 1.0625rem; margin-top: 24px; }
   h1 { font-size: 2rem; }
   .card { margin: 0 -16px; padding: 18px 16px; }
   .card-top h2 { padding-left: 16px; }
-  .slots { gap: 0 3px; }
+  .slots { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .term + .term { margin-top: 14px; }
+  .term-name { margin-bottom: 4px; }
+  header a, summary { display: inline-block; padding: 10px 0; min-height: 44px; }
+  summary { display: list-item; }
   .slot span { height: 44px; }
   .buttons button, .changes button { min-height: 44px; }
   .changes button { padding: 4px 8px; }
