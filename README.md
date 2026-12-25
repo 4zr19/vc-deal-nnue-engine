@@ -3,8 +3,8 @@
 A learning project: train an NNUE-style neural network, like the one in the
 Stockfish chess engine, to estimate how much a VC deal pays out.
 
-**Status:** Phase 2 of 5. The exact simulator works and the data is ready. There
-is no network yet.
+**Status:** Phase 3 of 5. The networks are trained. Fast updates, the test-set
+results and the speed comparison are still to come.
 
 This project is separate from
 [vc-deal-engine](https://github.com/4zr19/vc-deal-engine). `PLAN.md` holds the
@@ -87,6 +87,55 @@ These parts of the mix are **our assumptions**, not published numbers:
 - using 29% for "later investors are paid first" in early rounds (the published
   number is for Series B and later), and the dollar amounts owed
 
+## The models
+
+All three use the same 80 on/off inputs, one per setting. A deal switches on
+exactly 8 of them. Each model estimates the average investor and founder payouts,
+and later investors get the rest of the average exit.
+
+| Model | Layers | Weights |
+|---|---|---|
+| Linear | 80 -> 2 | 162 |
+| Small normal network | 80 -> 64 -> 64 -> 2 | 9,474 |
+| NNUE-style network | 80 -> 256 -> 32 -> 32 -> 2 | 30,082 |
+
+Unlike Stockfish, the NNUE-style network has one first layer instead of one per
+player, and it uses decimals instead of whole numbers.
+
+### Validation results
+
+These are **not the final results**. The validation set was used to choose the
+best version of each network, so it flatters them a little. The test sets are
+still locked until Phase 5.
+
+Average error in $ thousands, investor / founders:
+
+| Model | Random deals | Typical, counting repeats | Typical, each deal once |
+|---|---|---|---|
+| Linear | 581.1 / 761.6 | 518.1 / 987.5 | 530.5 / 791.5 |
+| Small network, run 1 | 18.3 / 22.6 | 20.4 / 25.8 | 20.3 / 24.0 |
+| **Small network, run 2 (best)** | 16.7 / 20.4 | 16.9 / 19.2 | 16.3 / 19.0 |
+| Small network, run 3 | 19.3 / 23.6 | 20.2 / 21.9 | 20.8 / 23.7 |
+| **NNUE-style, run 1 (best)** | 14.1 / 18.8 | 17.8 / 21.9 | 16.7 / 21.0 |
+| NNUE-style, run 2 | 14.2 / 18.8 | 16.5 / 19.8 | 15.7 / 20.0 |
+| NNUE-style, run 3 | 15.1 / 20.1 | 21.9 / 24.5 | 18.0 / 23.0 |
+
+"Best" means the lowest error on random validation deals, a rule set before
+training.
+
+- **On random deals, the NNUE-style network was more accurate.** All three of its
+  runs beat all three small-network runs. It also has about three times as many
+  weights, so this doesn't show that the NNUE design is the reason.
+- **On typical deals, there is no clear winner.** The best small network beat the
+  best NNUE-style network.
+- **Typical deals are not "clearly worse"** for the chosen NNUE-style network: its
+  worst typical error is 1.26 times its random error, under our limit of 1.5. Run
+  3 came close, at 1.46.
+- **The NNUE-style network's few largest misses are bigger.** Its worst investor
+  miss on a random validation deal was $609K, against $218K for the best small
+  network. The largest misses are mostly extreme deals, such as a $5M investment
+  with a 4x preference.
+
 ## Main limitations
 
 - **Terms never change the company's future (A5).** Every deal uses the same
@@ -130,6 +179,7 @@ python -m venv .venv
 .venv\Scripts\python.exe check_gpu.py   # does PyTorch work with the GPU?
 .venv\Scripts\python.exe simulator.py   # average payouts for a few example deals
 .venv\Scripts\python.exe build_data.py  # make the data (a few minutes; Ctrl+C to stop, run again to resume)
+.venv\Scripts\python.exe train.py       # train the models (Ctrl+C to stop, run again to resume)
 .venv\Scripts\python.exe -m pytest -v   # all tests (needs the data)
 ```
 
@@ -146,4 +196,8 @@ python -m venv .venv
 | `typical_deals.py` | The typical 2024-25 seed deal percentages |
 | `build_data.py` | Picks, splits and scores all the deals |
 | `dataset.py` | Loads a set, and keeps the test sets locked |
-| `test_payout.py`, `test_simulator.py`, `test_data.py` | The tests |
+| `models.py` | The linear model and both networks |
+| `scoring.py` | Measures errors in dollars |
+| `train.py` | Trains the models, with stop and resume |
+| `models/` | The trained models and their validation results |
+| `test_*.py` | The tests |

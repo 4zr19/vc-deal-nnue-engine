@@ -198,6 +198,22 @@ $15M. Only deals where the investor owns 8% to 30% are kept.
    https://ian-hathaway-77uz.squarespace.com/blog/2019/1/9/time-to-exit
 7. Tunguz, 917 companies, 2014: https://www.tomtunguz.com/followon-patterns/index.md
 
+## Phase 3: models and training (approved 2026-12-25)
+
+- All models use the same 80 on/off inputs and predict the average investor and
+  founder payouts. Later investors get the rest of the average exit.
+- Linear: 80 -> 2, solved exactly instead of trained.
+- Small normal network: 80 -> 64 -> 64 -> 2.
+- NNUE-style network: 80 -> 256 -> 32 -> 32 -> 2, one first layer (Stockfish has
+  one per player) and decimal weights (Stockfish uses whole numbers).
+- 100 epochs, batches of 2,048, and three runs of each network from different
+  random starts. Report all three runs.
+- The best version has the lowest average error in dollars on random validation
+  deals, averaged over investor and founders.
+- "Clearly worse" means a typical error more than 1.5 times the random error.
+  Check investor and founders separately, and both ways of counting typical
+  deals. This limit was set before seeing any results.
+
 ## Phase 3: validation scores
 
 Report validation error separately for random and typical deals. Report typical
