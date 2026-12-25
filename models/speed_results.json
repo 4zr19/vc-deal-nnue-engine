@@ -1,0 +1,21 @@
+{
+ "One new deal": {
+  "Simulator, Phase 1": 201.09199918806553,
+  "Simulator, optimized": 8.429800043813884,
+  "Network, full recalculation": 49.73860003519803
+ },
+ "One change after another, per deal": {
+  "Simulator, optimized": 7.6585999922826895,
+  "Network, full recalculation": 50.206500105559826,
+  "Network, fast updates": 34.28319992963225
+ },
+ "All possible changes to a deal, per starting deal": {
+  "Simulator, optimized": 32.3718999279663,
+  "Network, full recalculation": 179.7177999978885,
+  "Network, fast updates": 144.81760002672672
+ },
+ "50,000 deals at once, per deal": {
+  "Simulator, optimized": 0.9626519982703031,
+  "Network, full recalculation": 1.287463998887688
+ }
+}

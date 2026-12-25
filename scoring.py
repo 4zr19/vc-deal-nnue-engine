@@ -13,17 +13,22 @@ def average_error(estimates, payouts):
     return np.abs(estimates[:, :2] - payouts[:, :2]).mean(axis=0)
 
 
-def average_error_each_once(estimates, payouts, positions):
-    """The same, but each truly different deal counts once.
+def one_value_per_deal(values, positions):
+    """Average the values inside each group of twins, so each different deal counts once.
 
-    A network can give twins slightly different estimates, so average the errors
-    inside each group of twins first, then average the groups.
+    A network can give twins slightly different estimates, so averaging is fairer
+    than picking one twin.
     """
-    errors = np.abs(estimates[:, :2] - payouts[:, :2])
     _, group, size = np.unique(twin_keys(positions), return_inverse=True, return_counts=True)
-    totals = np.zeros((len(size), 2))
-    np.add.at(totals, group, errors)
-    return (totals / size[:, None]).mean(axis=0)
+    totals = np.zeros((len(size), *values.shape[1:]))
+    np.add.at(totals, group, values)
+    return totals / size.reshape(-1, *[1] * (values.ndim - 1))
+
+
+def average_error_each_once(estimates, payouts, positions):
+    """Average error when each truly different deal counts once."""
+    errors = np.abs(estimates[:, :2] - payouts[:, :2])
+    return one_value_per_deal(errors, positions).mean(axis=0)
 
 
 def validation_errors(model, random_set, typical_set, device="cpu"):

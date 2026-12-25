@@ -3,8 +3,24 @@
 A learning project: train an NNUE-style neural network, like the one in the
 Stockfish chess engine, to estimate how much a VC deal pays out.
 
-**Status:** Phase 4 of 5. The networks are trained and fast updates work. The
-test-set results and the speed comparison are still to come.
+**Status:** all 5 phases are built.
+
+## What it found
+
+- **The network is accurate.** On 50,000 test deals it had never seen, the
+  NNUE-style network was off by $14,216 on the investor's average payout and
+  $18,794 on the founders'. The average payouts are about $3.4M and $12.0M.
+- **It picks the best change 96.9% of the time** on random deals. A one-line rule,
+  "lower the price if you can", already gets 84.1%.
+- **On typical 2024-25 seed deals, it adds almost nothing to that rule,** which is
+  already right for 99.9% of them.
+- **The network is not the fastest way to do this.** A well-optimized exact
+  simulator is about 4.5 times faster than the network with fast updates, and it
+  makes no errors.
+
+So this project is a good way to learn how NNUE works, but these payout rules are
+simple enough that an exact shortcut beats a network. A network makes more sense
+when the exact answer is slow to work out and has no shortcut.
 
 This project is separate from
 [vc-deal-engine](https://github.com/4zr19/vc-deal-engine). `PLAN.md` holds the
@@ -41,9 +57,9 @@ comparable, so a 2x cap here is not the same deal as a 2x cap there.
 |---|---|---|
 | Random training | 400,000 | What the network learns from |
 | Random validation | 50,000 | Choosing the best version |
-| Random test | 50,000 | Locked until Phase 5 |
+| Random test | 50,000 | The final results |
 | Typical validation | 2,000 | Checking typical deals during training |
-| Typical test | 2,000 | Locked until Phase 5 |
+| Typical test | 2,000 | The final results |
 
 **Random deals** use every setting equally often, so a 4x preference is as common
 as a 1x. They describe the whole grid of deals, not real ones.
@@ -105,8 +121,8 @@ player, and it uses decimals instead of whole numbers.
 ### Validation results
 
 These are **not the final results**. The validation set was used to choose the
-best version of each network, so it flatters them a little. The test sets are
-still locked until Phase 5.
+best version of each network, so it can flatter them a little. See
+[Final results](#final-results) for the test sets.
 
 Average error in $ thousands, investor / founders:
 
@@ -151,7 +167,90 @@ after every 1,000 changes.
 instead of 2,304, but the later layers need another 9,280 either way. In an early
 check, a whole estimate was only about 1.3 times faster. Stockfish gains far more
 because its first layer is much bigger and a chessboard has more pieces than a
-deal has terms. Phase 5 has the proper speed comparison.
+deal has terms. The proper speed comparison is below.
+
+## Final results
+
+The measuring rules were written in `PLAN.md` before the test sets were opened,
+and the test sets were opened once. Errors are investor / founders, in dollars.
+
+"Best change" is how often a model picks the single change that raises the
+investor's average payout most: pre-money down one setting, or the preference,
+extra participation cap or dividend up one setting. "Given up" is the average
+payout the investor loses through wrong picks.
+
+### Random deals (50,000)
+
+| Model | Average error | Worst 1% of errors | Best change | Hard deals only | Given up |
+|---|---|---|---|---|---|
+| One-line rule | - | - | 84.1% | 0% | $18,752 |
+| Linear | 585,189 / 765,503 | 2,807,788 / 3,369,535 | 88.3% | 37.8% | $9,044 |
+| Small network | 16,652 / 20,338 | 81,044 / 98,790 | 96.5% | 92.1% | $387 |
+| **NNUE-style network** | **14,216 / 18,794** | **68,099 / 85,303** | **96.9%** | **92.6%** | **$295** |
+
+The one-line rule lowers pre-money, or if that is not possible, raises the
+preference, then the cap, then the dividend. "Hard deals" are the 7,949 deals
+where that rule is wrong. Six deals had no possible change and were left out.
+
+### Typical 2024-25 seed deals (2,000, counting repeats)
+
+| Model | Average error | Worst 1% of errors | Best change | Given up |
+|---|---|---|---|---|
+| One-line rule | - | - | 99.9% | $85 |
+| Linear | 542,737 / 981,932 | 1,688,563 / 2,411,764 | 99.9% | $32 |
+| Small network | 16,547 / 19,017 | 63,200 / 86,364 | 100.0% | $9 |
+| NNUE-style network | 16,505 / 23,462 | 83,457 / 99,620 | 99.8% | $57 |
+
+### Typical 2024-25 seed deals (457 truly different, each counted once)
+
+| Model | Average error | Worst 1% of errors | Best change | Given up |
+|---|---|---|---|---|
+| One-line rule | - | - | 99.6% | $301 |
+| Linear | 507,954 / 826,363 | 1,639,304 / 2,288,112 | 99.8% | $70 |
+| Small network | 16,619 / 18,695 | 58,390 / 80,343 | 99.8% | $37 |
+| NNUE-style network | 17,058 / 21,051 | 77,556 / 71,626 | 99.5% | $151 |
+
+- **Typical deals have only 3 hard deals**, so their best-change scores can't tell
+  the models apart.
+- **The worst 1% of typical deals is 20 deals**, or 5 when each counts once. Those
+  numbers are shaky.
+- **A few changed deals were in the training set:** 699 of 179,780 for random
+  deals and 14 of 7,929 for typical deals. The test deals themselves were not.
+
+### How much is luck?
+
+These are the runs that were not chosen, on the same test sets. Average error,
+investor / founders:
+
+| Run | Random deals | Typical, counting repeats | Typical, each once |
+|---|---|---|---|
+| Small network, run 1 | 18,451 / 22,613 | 18,922 / 26,379 | 19,158 / 25,699 |
+| Small network, run 3 | 19,457 / 23,686 | 22,219 / 25,912 | 20,714 / 26,279 |
+| NNUE-style, run 2 | 14,180 / 18,905 | 14,260 / 19,671 | 14,241 / 18,924 |
+| NNUE-style, run 3 | 15,164 / 20,105 | 20,498 / 28,246 | 17,011 / 23,531 |
+
+On random deals, every NNUE-style run beat every small-network run. On typical
+deals, the runs overlap, so there is no clear winner.
+
+### Speed
+
+Millionths of a second on one core of an Intel i5-13450HX. This is the middle of
+15 runs. Smaller is faster.
+
+| Task | Simulator, Phase 1 | Simulator, optimized | Network, full | Network, fast updates |
+|---|---|---|---|---|
+| Score one new deal | 201.09 | **8.43** | 49.74 | - |
+| Score a deal after one change | - | **7.66** | 50.21 | 34.28 |
+| Score all possible changes to a deal | - | **32.37** | 179.72 | 144.82 |
+| 50,000 deals at once, per deal | - | **0.96** | 1.29 | - |
+
+- **Fast updates help, but only a little:** about 1.5 times faster than a full
+  recalculation for a chain of changes, and 1.2 times for trying every change to
+  a new deal.
+- **The optimized simulator wins every task.** The payout rules are straight lines
+  with a few corners, so `fast_simulator.py` finds the corners and uses sums
+  prepared in advance instead of visiting 10,000 exits.
+- These times are for Python. In a faster language, the gaps could be different.
 
 ## Main limitations
 
@@ -198,6 +297,8 @@ python -m venv .venv
 .venv\Scripts\python.exe build_data.py  # make the data (a few minutes; Ctrl+C to stop, run again to resume)
 .venv\Scripts\python.exe train.py       # train the models (Ctrl+C to stop, run again to resume)
 .venv\Scripts\python.exe fast_network.py  # a small demo of a fast update
+.venv\Scripts\python.exe evaluate.py      # measure on validation deals (add --test for the final results)
+.venv\Scripts\python.exe speed.py         # compare speeds
 .venv\Scripts\python.exe -m pytest -v   # all tests (needs the data)
 ```
 
@@ -218,5 +319,8 @@ python -m venv .venv
 | `scoring.py` | Measures errors in dollars |
 | `train.py` | Trains the models, with stop and resume |
 | `fast_network.py` | The NNUE-style network with fast updates |
-| `models/` | The trained models and their validation results |
+| `fast_simulator.py` | The well-optimized exact simulator |
+| `evaluate.py` | Measures the models on validation or test deals |
+| `speed.py` | Compares speeds on one CPU core |
+| `models/` | The trained models, and the validation, test and speed results |
 | `test_*.py` | The tests |

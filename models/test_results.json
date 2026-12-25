@@ -1,0 +1,320 @@
+{
+ "Random deals": {
+  "deals": 50000,
+  "truly_different": 49294,
+  "no_possible_move": 6,
+  "hard_deals": 7949,
+  "changed_deals": 179780,
+  "changed_deals_in_training": 699,
+  "models": {
+   "one_line_rule": {
+    "right": 84.10009201104133,
+    "right_on_hard": 0.0,
+    "given_up": 18752.33829762623
+   },
+   "linear": {
+    "average_error": [
+     585189.1048941787,
+     765502.645105652
+    ],
+    "worst_one_percent": [
+     2807788.4391079037,
+     3369535.134380993
+    ],
+    "right": 88.34860183221987,
+    "right_on_hard": 37.790917096490126,
+    "given_up": 9043.789858855329
+   },
+   "small_run2": {
+    "average_error": [
+     16651.86847181023,
+     20338.02735963927
+    ],
+    "worst_one_percent": [
+     81043.72939890393,
+     98790.44093844958
+    ],
+    "right": 96.5275833099972,
+    "right_on_hard": 92.14995596930432,
+    "given_up": 387.1440882086246
+   },
+   "nnue_run1": {
+    "average_error": [
+     14215.502451884307,
+     18794.469333873123
+    ],
+    "worst_one_percent": [
+     68099.38354126614,
+     85303.16808163084
+    ],
+    "right": 96.91763011561387,
+    "right_on_hard": 92.57768272738709,
+    "given_up": 295.48532624275146
+   },
+   "small_run1": {
+    "average_error": [
+     18451.26365740597,
+     22612.65630483056
+    ],
+    "worst_one_percent": [
+     95581.78482638848,
+     107434.69481223372
+    ],
+    "right": 96.3535624274913,
+    "right_on_hard": 91.14354006793307,
+    "given_up": 467.5747830073635
+   },
+   "small_run3": {
+    "average_error": [
+     19457.261613520102,
+     23686.13499122323
+    ],
+    "worst_one_percent": [
+     97828.09602401755,
+     112164.89230329313
+    ],
+    "right": 96.33556026723207,
+    "right_on_hard": 91.16870046546735,
+    "given_up": 488.07094810971074
+   },
+   "nnue_run2": {
+    "average_error": [
+     14180.117319734172,
+     18905.381144111623
+    ],
+    "worst_one_percent": [
+     66946.4786152467,
+     85173.00271495781
+    ],
+    "right": 97.109653158379,
+    "right_on_hard": 93.59667882752547,
+    "given_up": 255.51986340889337
+   },
+   "nnue_run3": {
+    "average_error": [
+     15164.1649012752,
+     20104.9678234092
+    ],
+    "worst_one_percent": [
+     75025.68763462383,
+     89138.36680432809
+    ],
+    "right": 96.91362963555626,
+    "right_on_hard": 92.90476789533275,
+    "given_up": 294.2024399958618
+   }
+  }
+ },
+ "Typical deals, counting repeats": {
+  "deals": 2000,
+  "truly_different": 457,
+  "no_possible_move": 0,
+  "hard_deals": 3,
+  "changed_deals": 7929,
+  "changed_deals_in_training": 14,
+  "models": {
+   "one_line_rule": {
+    "right": 99.85000000000001,
+    "right_on_hard": 0.0,
+    "given_up": 84.74777642390318
+   },
+   "linear": {
+    "average_error": [
+     542736.5435119491,
+     981931.6824075264
+    ],
+    "worst_one_percent": [
+     1688563.2520906888,
+     2411763.6353450594
+    ],
+    "right": 99.9,
+    "right_on_hard": 33.33333333333333,
+    "given_up": 31.876504132094794
+   },
+   "small_run2": {
+    "average_error": [
+     16546.792040487777,
+     19016.68876462306
+    ],
+    "worst_one_percent": [
+     63199.672271572184,
+     86363.84506439511
+    ],
+    "right": 99.95,
+    "right_on_hard": 100.0,
+    "given_up": 8.553814663617406
+   },
+   "nnue_run1": {
+    "average_error": [
+     16504.751506125405,
+     23461.78055085539
+    ],
+    "worst_one_percent": [
+     83456.53878880765,
+     99619.92075694418
+    ],
+    "right": 99.8,
+    "right_on_hard": 100.0,
+    "given_up": 56.65451349602081
+   },
+   "small_run1": {
+    "average_error": [
+     18922.4885935407,
+     26378.674899801164
+    ],
+    "worst_one_percent": [
+     65724.53787230214,
+     84799.17722138166
+    ],
+    "right": 100.0,
+    "right_on_hard": 100.0,
+    "given_up": 0.0
+   },
+   "small_run3": {
+    "average_error": [
+     22218.940246622362,
+     25911.916805062978
+    ],
+    "worst_one_percent": [
+     92485.88205000131,
+     105294.27758191284
+    ],
+    "right": 99.95,
+    "right_on_hard": 100.0,
+    "given_up": 8.553814663617406
+   },
+   "nnue_run2": {
+    "average_error": [
+     14260.463742472406,
+     19671.178080603226
+    ],
+    "worst_one_percent": [
+     62983.69123833799,
+     68623.04514852227
+    ],
+    "right": 99.75,
+    "right_on_hard": 100.0,
+    "given_up": 48.365282696472015
+   },
+   "nnue_run3": {
+    "average_error": [
+     20498.38599979046,
+     28245.8028402275
+    ],
+    "worst_one_percent": [
+     75522.07004446033,
+     102608.7657938336
+    ],
+    "right": 99.8,
+    "right_on_hard": 100.0,
+    "given_up": 51.16301366683841
+   }
+  }
+ },
+ "Typical deals, each different deal once": {
+  "deals": 2000,
+  "truly_different": 457,
+  "no_possible_move": 0,
+  "hard_deals": 3,
+  "changed_deals": 7929,
+  "changed_deals_in_training": 14,
+  "models": {
+   "one_line_rule": {
+    "right": 99.56236323851203,
+    "right_on_hard": 0.0,
+    "given_up": 301.1357739949925
+   },
+   "linear": {
+    "average_error": [
+     507954.4271788843,
+     826363.0503046236
+    ],
+    "worst_one_percent": [
+     1639304.4365492016,
+     2288112.128929674
+    ],
+    "right": 99.78118161925602,
+    "right_on_hard": 50.0,
+    "given_up": 69.7516501796385
+   },
+   "small_run2": {
+    "average_error": [
+     16619.35125273756,
+     18695.134524241454
+    ],
+    "worst_one_percent": [
+     58390.112761842574,
+     80342.61280722883
+    ],
+    "right": 99.78118161925602,
+    "right_on_hard": 100.0,
+    "given_up": 37.43463747753788
+   },
+   "nnue_run1": {
+    "average_error": [
+     17058.026224782596,
+     21051.39519929192
+    ],
+    "worst_one_percent": [
+     77556.13322470682,
+     71626.25905788355
+    ],
+    "right": 99.45295404814004,
+    "right_on_hard": 100.0,
+    "given_up": 151.18879197035758
+   },
+   "small_run1": {
+    "average_error": [
+     19158.1824479963,
+     25698.57227069696
+    ],
+    "worst_one_percent": [
+     68077.90052880692,
+     74540.30159366847
+    ],
+    "right": 100.0,
+    "right_on_hard": 100.0,
+    "given_up": 0.0
+   },
+   "small_run3": {
+    "average_error": [
+     20714.433123226958,
+     26278.529232208093
+    ],
+    "worst_one_percent": [
+     101838.87338993144,
+     110587.08285027654
+    ],
+    "right": 99.78118161925602,
+    "right_on_hard": 100.0,
+    "given_up": 37.43463747753788
+   },
+   "nnue_run2": {
+    "average_error": [
+     14241.099460481648,
+     18924.390196818633
+    ],
+    "worst_one_percent": [
+     63823.37424633456,
+     71142.69119187139
+    ],
+    "right": 99.28884026258206,
+    "right_on_hard": 100.0,
+    "given_up": 138.78139431694322
+   },
+   "nnue_run3": {
+    "average_error": [
+     17010.833958775424,
+     23530.836907331464
+    ],
+    "worst_one_percent": [
+     73050.4482006088,
+     94927.24789933914
+    ],
+    "right": 99.45295404814004,
+    "right_on_hard": 100.0,
+    "given_up": 139.1723809655821
+   }
+  }
+ }
+}

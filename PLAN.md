@@ -245,3 +245,26 @@ The change that raises the investor's average payout most. Only pre-money,
 preference, extra participation cap and dividend can change, by one setting in
 the investor's favor (pre-money down, the others up). Everything else stays
 fixed. Ties count as correct.
+
+## Phase 5: measuring rules (approved 2026-12-25, before opening the test sets)
+
+1. The main results use the runs already chosen by validation: linear, small run 2
+   and NNUE-style run 1. The other four runs go in a separate table to show luck.
+   The choice does not change afterwards.
+2. Average error is in dollars, for investor and founders separately.
+3. The worst 1% is the average of the largest 1% of errors, for investor and
+   founders separately.
+4. For the best single-term change, ties within one cent count as correct. Deals
+   with no possible move are left out and counted.
+5. A one-line rule is the baseline for best changes: lower pre-money, or if that
+   is not possible, raise the preference, then the cap, then the dividend. Also
+   report the score on hard deals only (where the one-line rule is wrong), and how
+   many dollars of average payout the investor gives up through wrong picks.
+6. Random and typical results stay separate. Typical results are shown counting
+   repeats, and counting each truly different deal once.
+7. Report how many changed deals were in the training set.
+8. Speed: every method runs on the same CPU core, taking turns. Report the middle
+   of several runs, for one deal at a time, for many at once, and for scoring the
+   possible changes to a deal.
+9. Check everything on validation deals first. Then open the test sets once and
+   report the results whatever they show.
