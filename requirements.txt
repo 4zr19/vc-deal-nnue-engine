@@ -1,0 +1,4 @@
+# PyTorch comes from its own site, so install it first:
+#   pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cu132
+numpy==2.5.5
+pytest==9.2.0
