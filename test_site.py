@@ -132,10 +132,9 @@ def test_typical_miss_matches_a_fresh_calculation_from_the_test_deals():
 
 
 def test_links():
-    """Remove the last check, and add the link, once this project's repository is public."""
     text = "".join(file.read_text(encoding="utf-8") for file in DOCS.iterdir())
     assert 'href="https://4zr19.github.io/vc-deal-engine/"' in text
-    assert "vc-deal-nnue-engine" not in text
+    assert 'href="https://github.com/4zr19/vc-deal-nnue-engine"' in text
 
 
 def test_page_numbers_come_from_the_saved_results():

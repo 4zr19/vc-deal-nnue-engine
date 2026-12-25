@@ -30,6 +30,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 header { padding-top: 28px; padding-bottom: 24px; }
 header p { max-width: 66ch; margin-top: 8px; }
+header .links { display: flex; flex-wrap: wrap; gap: 0 28px; }
 header .finding { font-size: 1.25rem; line-height: 1.4; font-weight: 700; }
 a { color: inherit; text-underline-offset: 3px; }
 .note { color: var(--soft); font-size: var(--small); margin-top: 8px; max-width: 62ch; }
