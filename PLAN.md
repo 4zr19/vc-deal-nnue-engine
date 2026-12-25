@@ -119,8 +119,96 @@ Use 10,000 evenly spaced points from the exit distribution, not random ones.
 
 ## Phase 2: hidden twins
 
-With a 0% dividend, years to exit changes nothing, so deals that differ only in
-years are really the same deal. Keep these hidden twins in the same set.
+Two different deals are hidden twins if they always pay the same. That happens
+when they match on all five of these:
+
+- ownership before dilution
+- dollars owed under the preference, including dividends
+- extra participation cap in dollars
+- later dilution
+- money owed to later investors first
+
+(The first version of this rule covered only deals with a 0% dividend. It was
+too narrow and was replaced before any data was made.) Keep hidden twins in the
+same set.
+
+## Phase 2: random deals
+
+500,000 different deals, every combination equally likely, with a fixed seed.
+Split into exactly 400,000 training, 50,000 validation and 50,000 test deals.
+The test set is saved in its own file and not used until Phase 5. Data files stay
+out of Git, because the seed can recreate them.
+
+## Phase 2: typical deals
+
+- Also create 2,000 typical deals for validation and 2,000 for testing, using
+  the same 10 settings per input. Phase 1 settings stay as they are.
+- Call this mix "typical 2024-25 seed deals".
+- Repeats are allowed inside a typical set, so common deals count more. Real
+  seed deals are too alike for 4,000 different ones.
+- No typical deal or its hidden twin may appear in the training set, the random
+  validation and test sets, or the other typical set. If there is a clash,
+  replace the random deal, not the typical one.
+- After building, compare each typical set with the targets below. If any setting
+  is off by more than 3 percentage points, stop and say so.
+- Show how many truly different deals each typical set has (hidden twins count
+  once), and what share the 10 most common ones make up.
+- The typical test set is saved separately and not used until Phase 5.
+
+### Target percentages
+
+| Input | Percentages |
+|---|---|
+| Investment ($M) | 0.75: 0.1, 1: 0.9, 1.5: 7.7, 2: 14.3, 2.5: 16.6, 3: 16.0, 3.5: 11.8, 4: 12.7, 5: 19.9 (0.5 is almost 0) |
+| Pre-money ($M) | 5: 0.4, 6: 1.0, 7: 2.1, 8: 4.4, 10: 11.3, 12: 19.0, 15: 26.6, 20: 20.0, 25: 8.7, 30: 6.4 |
+| Preference | 1x: 98, 1.5x: 1, 2x: 1 |
+| Extra participation cap | none: 95, 1x: 0.5, 2x: 1.5, no limit: 3 |
+| Dividend | 0%: 96, 6%: 1, 8%: 3 |
+| Years to exit | 1: 4.8, 2: 12.7, 3: 15.0, 4: 13.7, 5: 11.4, 6: 9.0, 7: 7.1, 8: 5.5, 9: 4.2, 10 or more: 16.5 |
+| Later dilution | 0%: 52, 5%: 5, 10%: 10, 15%: 6, 20%: 15, 30%: 6, 40%: 4, 50%: 2 |
+| Owed first | If there is a later round, 29% of deals owe an amount that depends on dilution: 5%: $1M, 10%: $2M, 15%: $3M, 20%: $10M, 30%: $30M, 40% and 50%: $50M. All other deals owe $0. |
+
+Investment and pre-money are bell curves on a log scale, centered on $3M and
+$15M. Only deals where the investor owns 8% to 30% are kept.
+
+### What is data and what is our assumption
+
+| Input | Data | Our assumption |
+|---|---|---|
+| Investment, pre-money | Median pre-money $13.0M (2024) and $15.5M (2025), median raise $2.0M and $2.3M [1]; 2024 seed medians $17.0M and $4.3M [2] | The spread around the medians; the 8-30% ownership rule |
+| Preference | Above 1x: 0% of first rounds in 2021-25 [1]; 2.5% of deals at all stages were not 1x [3] | The split between 1.5x and 2x |
+| Extra participation cap | Participation in 2-9% of first rounds [1] and 7% of all rounds, 3% capped and 4% not [2]; published 3x caps include the preference [5] | The split between 1x and 2x |
+| Dividend | 0-14% of first rounds [1], 4% [2], 3.1% [3]; 8% is the most common rate (Canada) [4] | The split between 6% and 8% |
+| Years to exit | Median time to acquisition 4.8 years since 2017 [1]; long tail [6] | The exact curve |
+| Later dilution | About 27% of seed companies raise a Series A and 11.5% reach a Series B [7] | The 52% with no later round, and the dilution per round. These come from search excerpts of Carta and CB Insights pages that could not be opened. |
+| Owed first | Later investors are paid first in 29% of Series B and later deals (2020-24 average) [2] | Using 29% for earlier rounds too; the dollar amounts |
+
+### Sources
+
+1. WilmerHale 2026 Venture Capital Report:
+   https://www.wilmerhale.com/-/media/files/shared_content/editorial/publications/documents/2026-wilmerhale-vc-report.pdf
+2. Wilson Sonsini Entrepreneurs Report, full-year 2024:
+   https://www.wsgr.com/a/web/iZwvLxct3Zo9BCZPab7oru/entrepreneurs-report-q4-2024.pdf
+3. Cooley, Q3 2026 data: https://www.cooleygo.com/data/
+4. Osler 2024 Deal Points Report (Canada):
+   https://www.osler.com/en/insights/reports/2024-deal-points-report-venture-capital-financings/financing-terms-intelligence/
+5. Fenwick glossary of terms, 2012:
+   https://www.fenwick.com/insights/publications/explanation-of-certain-terms-used-in-venture-financing-terms-survey
+6. Hathaway, Time to Exit, 2019:
+   https://ian-hathaway-77uz.squarespace.com/blog/2019/1/9/time-to-exit
+7. Tunguz, 917 companies, 2014: https://www.tomtunguz.com/followon-patterns/index.md
+
+## Phase 3: validation scores
+
+Report validation error separately for random and typical deals. Report typical
+deals two ways: counting repeats, and counting each truly different deal once. If
+typical deals are clearly worse, stop and suggest adding more of them to the
+training data. Don't add any without approval.
+
+## Phase 5: test scores
+
+Report random and typical test results separately. Never blend them into one
+number. Report typical deals both ways, as in Phase 3.
 
 ## Phase 5: best single-term change
 
