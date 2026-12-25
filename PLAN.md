@@ -221,6 +221,19 @@ deals two ways: counting repeats, and counting each truly different deal once. I
 typical deals are clearly worse, stop and suggest adding more of them to the
 training data. Don't add any without approval.
 
+## Phase 4: fast updates (approved 2026-12-25)
+
+- Keep the trained network as it is. The later layers do most of the work, so
+  fast updates make a whole estimate only a little faster. Don't redesign the
+  network to improve that number.
+- Use NumPy, because it is faster than PyTorch for one deal at a time.
+- When one term changes, subtract its old row from the first layer's running
+  total and add its new row.
+- Recalculate the total from scratch after every 1,000 changes, so rounding
+  errors can't keep building up.
+- "Tiny rounding differences" means within $10. This limit was picked after
+  measuring the differences in a scratch check.
+
 ## Phase 5: test scores
 
 Report random and typical test results separately. Never blend them into one

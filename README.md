@@ -3,8 +3,8 @@
 A learning project: train an NNUE-style neural network, like the one in the
 Stockfish chess engine, to estimate how much a VC deal pays out.
 
-**Status:** Phase 3 of 5. The networks are trained. Fast updates, the test-set
-results and the speed comparison are still to come.
+**Status:** Phase 4 of 5. The networks are trained and fast updates work. The
+test-set results and the speed comparison are still to come.
 
 This project is separate from
 [vc-deal-engine](https://github.com/4zr19/vc-deal-engine). `PLAN.md` holds the
@@ -136,6 +136,23 @@ training.
   network. The largest misses are mostly extreme deals, such as a $5M investment
   with a 4x preference.
 
+## Fast updates
+
+This is the main NNUE idea. The first layer adds up one row of 256 numbers for
+each of the 8 settings that are on. When one term changes, only two rows matter:
+
+> new total = old total - old row + new row
+
+`fast_network.py` does this and matches a full recalculation within $10. Each
+update adds a tiny rounding error, so the total is recalculated from scratch
+after every 1,000 changes.
+
+**It saves less here than in chess.** The first layer needs 512 calculations
+instead of 2,304, but the later layers need another 9,280 either way. In an early
+check, a whole estimate was only about 1.3 times faster. Stockfish gains far more
+because its first layer is much bigger and a chessboard has more pieces than a
+deal has terms. Phase 5 has the proper speed comparison.
+
 ## Main limitations
 
 - **Terms never change the company's future (A5).** Every deal uses the same
@@ -180,6 +197,7 @@ python -m venv .venv
 .venv\Scripts\python.exe simulator.py   # average payouts for a few example deals
 .venv\Scripts\python.exe build_data.py  # make the data (a few minutes; Ctrl+C to stop, run again to resume)
 .venv\Scripts\python.exe train.py       # train the models (Ctrl+C to stop, run again to resume)
+.venv\Scripts\python.exe fast_network.py  # a small demo of a fast update
 .venv\Scripts\python.exe -m pytest -v   # all tests (needs the data)
 ```
 
@@ -199,5 +217,6 @@ python -m venv .venv
 | `models.py` | The linear model and both networks |
 | `scoring.py` | Measures errors in dollars |
 | `train.py` | Trains the models, with stop and resume |
+| `fast_network.py` | The NNUE-style network with fast updates |
 | `models/` | The trained models and their validation results |
 | `test_*.py` | The tests |
