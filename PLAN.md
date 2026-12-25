@@ -268,3 +268,17 @@ fixed. Ties count as correct.
    possible changes to a deal.
 9. Check everything on validation deals first. Then open the test sets once and
    report the results whatever they show.
+
+## Website (approved 2026-12-25)
+
+A one-page site in `docs/` that runs in the browser. People change a deal and
+compare the network with the exact answer.
+
+- It shows the average payouts, the network's error, the best single-term change
+  (network and exact), one row being swapped in the running total, and the Phase 5
+  results and limitations.
+- It uses the network chosen in Phase 3. Nothing is retrained.
+- The numbers on the page come from the saved results files.
+- Checks: within $10 of the Python network and within one cent of the Python
+  simulator on 1,000 random deals, plus the hand-worked examples.
+- Build it on this laptop only. Putting it online is a separate decision.

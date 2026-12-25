@@ -252,6 +252,24 @@ Millionths of a second on one core of an Intel i5-13450HX. This is the middle of
   prepared in advance instead of visiting 10,000 exits.
 - These times are for Python. In a faster language, the gaps could be different.
 
+## The website
+
+`docs/` is a one-page website that runs the network in the browser. Change a deal
+and it shows the network's estimate beside the exact answer, the best change for
+the investor, and which row was swapped in the running total. It is not online.
+To open it on this computer:
+
+```powershell
+.venv\Scripts\python.exe -m http.server 8123 --bind 127.0.0.1 --directory docs
+```
+
+Then go to http://localhost:8123. Press Ctrl+C to stop it.
+
+`build_site.py` saves the network, the exits and the results in
+`docs/site_data.json`. Run it again if any of them change. The website's
+calculations are written in JavaScript, and `test_site.py` checks them against the
+Python ones (this needs [Node.js](https://nodejs.org)).
+
 ## Main limitations
 
 - **Terms never change the company's future (A5).** Every deal uses the same
@@ -322,5 +340,8 @@ python -m venv .venv
 | `fast_simulator.py` | The well-optimized exact simulator |
 | `evaluate.py` | Measures the models on validation or test deals |
 | `speed.py` | Compares speeds on one CPU core |
+| `build_site.py` | Saves the data the website needs |
+| `docs/` | The website |
+| `site_test_runner.mjs` | Runs the website's calculations for the tests |
 | `models/` | The trained models, and the validation, test and speed results |
 | `test_*.py` | The tests |

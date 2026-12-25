@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VC Deal NNUE</title>
+  <meta name="description" content="A chess-style neural network estimates how a startup deal pays out. Change a term and compare it with the exact answer.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>VC Deal NNUE</h1>
+    <p>A small neural network, built like the one in the Stockfish chess engine, estimates how a startup deal pays out. Change a term and see how close it gets.</p>
+  </header>
+
+  <main>
+    <noscript><p class="problem">This page needs JavaScript to run the network.</p></noscript>
+    <p class="problem" id="problem" role="alert" hidden></p>
+
+    <div class="play" id="play" hidden>
+      <section class="card" aria-labelledby="deal-heading">
+        <div class="card-top">
+          <h2 id="deal-heading">The deal</h2>
+          <div class="buttons">
+            <button type="button" id="base">Base deal</button>
+            <button type="button" id="random">Random deal</button>
+          </div>
+        </div>
+        <div id="terms"></div>
+        <p class="meaning" id="meaning"></p>
+      </section>
+
+      <div class="answers">
+        <section aria-labelledby="payout-heading">
+          <h2 id="payout-heading">Average payout</h2>
+          <table class="payouts">
+            <thead><tr><td></td><th scope="col">Network</th><th scope="col">Exact</th><th scope="col">Off by</th></tr></thead>
+            <tbody id="payouts"></tbody>
+          </table>
+          <p class="note">Averaged over 10,000 possible sale prices for the company. Most are small and a few are huge. The network estimates only the investor and the founders. Later investors get what's left over, so its errors land there and can even make that number negative.</p>
+        </section>
+
+        <section aria-labelledby="best-heading">
+          <h2 id="best-heading">Best change for the investor</h2>
+          <p class="verdict" id="verdict" aria-live="polite"></p>
+          <table class="changes">
+            <thead><tr><th scope="col">Move one setting</th><th scope="col">Network</th><th scope="col">Exact</th></tr></thead>
+            <tbody id="changes"></tbody>
+          </table>
+          <p class="note">How much each change adds to the investor's average payout. Choose one to make it.</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="swap" id="swap" aria-labelledby="swap-heading" hidden>
+      <h2 id="swap-heading">What the network just did</h2>
+      <p id="swap-text"></p>
+      <div class="strips" id="strips"></div>
+      <p id="swap-example"></p>
+      <p id="swap-work"></p>
+    </section>
+
+    <section class="reading" aria-labelledby="results-heading">
+      <h2 id="results-heading">How good is it?</h2>
+      <ul>
+        <li><strong>It's accurate.</strong> On <span data-fact="randomDeals">…</span> random deals it had never seen, the network was off by <span data-fact="investorError">…</span> on average for the investor and <span data-fact="foundersError">…</span> for the founders.</li>
+        <li><strong>It usually finds the best change.</strong> It was right for <span data-fact="right">…</span> of those deals. A one-line rule, "lower the price if you can", was right for <span data-fact="ruleRight">…</span>.</li>
+        <li><strong>On typical deals, the simple rule is just as good.</strong> The rule was right for <span data-fact="typicalRuleRight">…</span> of typical 2024-25 seed deals, and the network for <span data-fact="typicalRight">…</span>. The rule was wrong on only <span data-fact="typicalHard">…</span> of them, so this score can't separate the two.</li>
+        <li><strong>It isn't the best tool for this job.</strong> A well-optimized exact simulator is about <span data-fact="timesFaster">…</span> times faster, and it makes no errors. The network would make more sense for a problem with no exact shortcut.</li>
+      </ul>
+      <details>
+        <summary>See the full results</summary>
+        <div id="accuracy"></div>
+        <p class="note">These deals were kept aside until the end. "Best change picked" is how often a model finds the single change that raises the investor's average payout most. The worst 1% of typical deals is only 20 deals, or 5 when each counts once, so those numbers are shaky.</p>
+        <div id="speed"></div>
+      </details>
+    </section>
+
+    <section class="reading" aria-labelledby="limits-heading">
+      <h2 id="limits-heading">What it leaves out</h2>
+      <ul>
+        <li><strong>Terms never change the company's future.</strong> Every deal uses the same possible sale prices, even if the company raises more or agrees to harsh terms.</li>
+        <li><strong>Time has no cost.</strong> A dollar in year 10 counts the same as a dollar today.</li>
+        <li><strong>Dilution is partly counted twice.</strong> The data behind the sale prices already includes some of it.</li>
+      </ul>
+      <p>The settings are choices made for this project, not market data. The results come from a simple model and are not investment advice.</p>
+    </section>
+  </main>
+</body>
+</html>
