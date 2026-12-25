@@ -3,7 +3,13 @@
 A learning project: train an NNUE-style neural network, like the one in the
 Stockfish chess engine, to estimate how much a VC deal pays out.
 
-**Status:** all 5 phases are built.
+**[Try the live site](https://4zr19.github.io/vc-deal-nnue-engine/)**
+
+I built this with [Claude Code](https://claude.com/claude-code), Anthropic's AI
+coding tool. I set the goals and rules and approved each step. Claude Code wrote
+the code and ran the tests.
+
+**Status:** all 5 phases and the website are built.
 
 ## What it found
 
@@ -172,7 +178,9 @@ deal has terms. The proper speed comparison is below.
 ## Final results
 
 The measuring rules were written in `PLAN.md` before the test sets were opened,
-and the test sets were opened once. Errors are investor / founders, in dollars.
+and every result in this section was measured the first time they were opened,
+except the size of the misses, which was added later. Nothing was retrained or
+chosen using the test sets. Errors are investor / founders, in dollars.
 
 "Best change" is how often a model picks the single change that raises the
 investor's average payout most: pre-money down one setting, or the preference,
@@ -269,8 +277,9 @@ Millionths of a second on one core of an Intel i5-13450HX. This is the middle of
 
 `docs/` is a one-page website that runs the network in the browser. Change a deal
 and it shows the network's estimate beside the exact answer, the best change for
-the investor, and which row was swapped in the running total. It is not online.
-To open it on this computer:
+the investor, and which row was swapped in the running total. It is
+[live here](https://4zr19.github.io/vc-deal-nnue-engine/). To open it on your own
+computer after the setup below:
 
 ```powershell
 .venv\Scripts\python.exe -m http.server 8123 --bind 127.0.0.1 --directory docs
@@ -281,7 +290,7 @@ Then go to http://localhost:8123. Press Ctrl+C to stop it.
 `build_site.py` saves the network, the exits and the results in
 `docs/site_data.json`. Run it again if any of them change. The website's
 calculations are written in JavaScript, and `test_site.py` checks them against the
-Python ones (this needs [Node.js](https://nodejs.org)).
+Python ones.
 
 ## Main limitations
 
@@ -311,6 +320,14 @@ Python ones (this needs [Node.js](https://nodejs.org)).
 The results come from a simple model. They are not facts about the market.
 
 ## Setup (Windows, PowerShell)
+
+You need [Git](https://git-scm.com) and [Python](https://www.python.org). This was
+built with Python 3.14. The website's tests also need [Node.js](https://nodejs.org).
+
+```powershell
+git clone https://github.com/4zr19/vc-deal-nnue-engine.git
+cd vc-deal-nnue-engine
+```
 
 The GPU version of PyTorch is a download of about 2.3 GB.
 

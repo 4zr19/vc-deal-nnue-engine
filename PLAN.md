@@ -293,3 +293,8 @@ compare the network with the exact answer.
   is public.
 - On phones, setting buttons go in two rows of five and each model's results become
   a block, so nothing runs past the edge.
+
+## Publishing (approved 2026-12-25)
+
+Make the repository public, including this file, and host `docs/` on GitHub Pages.
+Then link this site to its repository, and link to it from the VC Deal Engine site.
